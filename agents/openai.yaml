@@ -1,0 +1,5 @@
+interface:
+  display_name: "ZM"
+  short_description: "Kratki rezultati i ključne odluke"
+policy:
+  allow_implicit_invocation: false
