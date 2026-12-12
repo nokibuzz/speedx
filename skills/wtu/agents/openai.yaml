@@ -1,0 +1,5 @@
+interface:
+  display_name: "WTU"
+  short_description: "Check model, reasoning effort, and likely task cost"
+policy:
+  allow_implicit_invocation: false
