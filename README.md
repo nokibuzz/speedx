@@ -24,7 +24,7 @@ Codex and Cursor read `~/.agents/skills/`. The Claude symlinks make all three sk
 
 In Codex, type `$zm`, `$smr`, or `$wtu`. In Claude Code and Cursor, invoke `/zm`, `/smr`, or `/wtu`. `smr` writes a handover under `~/.zm/handovers/` and gives you a prompt for the new chat.
 
-`wtu` can warn and recommend a switch, but a skill cannot change the model used for its own first call. For a truly cheap first assessment, select a low-cost model before invoking it or use an external model router. Check your tool's current model picker and pricing before relying on a specific recommendation.
+`wtu` pauses before the task when the selected model or effort clearly mismatches it. You can switch models or explicitly continue. A skill cannot change the model used for its own first call. Check your tool's current model picker and pricing before relying on a specific recommendation.
 
 To update: `git -C ~/.agents/skills/zm pull`.
 
