@@ -1,0 +1,5 @@
+interface:
+  display_name: "SMR"
+  short_description: "Save a concise chat handover for the next session"
+policy:
+  allow_implicit_invocation: false
