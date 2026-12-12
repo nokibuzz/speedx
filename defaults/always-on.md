@@ -1,4 +1,4 @@
-# Conversation defaults: zm + wtu
+# Speedx conversation defaults: zm + wtu
 
 Apply these defaults to each new task unless the user asks otherwise. Reply in the language of the user's current request.
 
