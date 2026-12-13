@@ -4,6 +4,8 @@ Ten agent skills for Codex, Claude Code and Cursor. Spend less time reading upda
 
 **Start with `$speedx`** for a task you want finished and checked. Use **`$delta`** after a revision.
 
+[Browse all ten on skills.sh](https://www.skills.sh/nokibuzz/speedx) · [Try the examples](GUIDE.md)
+
 ## Install for one project
 
 Run this in the project with Git and Node.js available. Review any existing skills with the same names first.
@@ -48,4 +50,4 @@ The installer links the skills and [defaults](defaults/always-on.md). If Codex o
 
 To upgrade a linked install, run `git -C ~/.local/share/speedx pull --ff-only` and rerun the installer. Use your actual checkout path. If the entire repository lives inside a skill catalog, move it outside the catalog first.
 
-[Try all ten skills](GUIDE.md) · [Tests and measured results](evals/README.md) · [License](LICENSE)
+[Tests and measured results](evals/README.md) · [License](LICENSE)
