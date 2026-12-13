@@ -24,11 +24,11 @@ sh evals/install-check.sh
 python3 evals/tracecheck.py evals/wtu.json
 ```
 
-The first check installs twice in a disposable profile, compares all ten skills and their metadata in both catalogs, migrates older links, preserves existing Claude instructions and checks for conflicting directories and symlinks. The second checks six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
+The first check installs twice in a disposable profile, compares all eleven skills and their metadata in both catalogs, migrates older links, preserves existing Claude instructions and checks for conflicting directories and symlinks. The second checks six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
 
 ## Compare agent behavior
 
-Use Python 3 and an authenticated Codex CLI. A full comparison starts twenty agent sessions. These use model quota. Run a single case first if only one skill changed.
+Use Python 3 and an authenticated Codex CLI. A full comparison starts 38 agent sessions. These use model quota. Run a single case first if only one skill changed.
 
 ```sh
 python3 evals/run.py --case brief --mode skill --output /tmp/speedx-brief-01
@@ -40,6 +40,34 @@ Use a fresh output directory each time. Pass `--model` to choose another availab
 Each output folder contains the final answer, Codex event log, metrics and any generated guide or replay case. Timing starts at CLI launch and ends when it returns. Words count only the final answer. Commands count completed shell tool calls. Read `human_rubric` in each metrics file to score the answer. The exit status covers the automated checks. A failed skill check makes the run exit nonzero. Baseline misses are comparison data. Runner errors fail either mode. Output tokens come from the CLI usage log and include the agent's tool requests.
 
 For a human trial, start a timer when you see the answer. Stop it when you accept it, return it for a fix, or send the requested decision. Record elapsed seconds and how many clarification messages you needed. Compare equivalent tasks across sessions. CLI latency and word counts measure different things from human review time.
+
+## Analyze Jira triage
+
+```sh
+python3 -B evals/run.py --case analyze --mode skill --output /tmp/speedx-jira-01
+```
+
+Run one scenario with `--case analyze-code` or compare all nine with `--case analyze --mode both`. The latter starts 18 sessions. [Synthetic inputs and rubrics](analyze.py) cover a Serbian app question, a third-person mention, product ambiguity, technical ownership, a resolved mention, an open match, missing access, a merged change waiting for production and a staged regression alongside an unrelated edit.
+
+The read-only sessions use synthetic evidence. Two cases require actual tool output from the local Git checkout or the MR file. Inspect the answers for the correct recipient, pending action, evidence and deployment status. Keyword checks alone can miss a wrong conclusion. These exercises do not test live Jira permissions, search or identity resolution.
+
+### Analyze trial · December 13, 2026
+
+All nine final skill sessions passed the automated checks using GPT-6 Luna at low effort with up to four sessions in parallel. Median agent time was 4.8 seconds and median reply length was 36 words. Human review time remains unmeasured.
+
+Earlier runs attributed an unnamed comment to the assignee, skipped a readable diff and omitted a regression check. The revised instructions separate author from assignee, require reading local evidence and supply a follow-up prompt for a code gap.
+
+| Case | Seconds | Words | Shell calls |
+|---|---:|---:|---:|
+| analyze-closed | 4.1 | 21 | 0 |
+| analyze-code | 8.1 | 38 | 1 |
+| analyze-fyi | 4.2 | 22 | 0 |
+| analyze-missing | 5.3 | 36 | 0 |
+| analyze-mr | 11.1 | 26 | 2 |
+| analyze-po | 4.8 | 49 | 0 |
+| analyze-related | 5.6 | 37 | 0 |
+| analyze-reply | 4.8 | 22 | 0 |
+| analyze-tm | 4.6 | 44 | 0 |
 
 ## Ten-skill trial · December 13, 2026
 

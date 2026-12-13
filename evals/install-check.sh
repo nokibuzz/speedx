@@ -15,7 +15,7 @@ ln -s "$scratch/user/.agents/skills/smr" "$scratch/user/.claude/skills/smr"
 for pass in 1 2; do
   SPEEDX_INSTALL_HOME="$scratch/user" SPEEDX_CODEX_DIR="$scratch/codex" sh scripts/install.sh >/dev/null
   for catalog in .agents .claude; do
-    for skill in zm smr wtu review brief harness decide replay speedx delta; do
+    for skill in zm smr wtu review brief harness decide replay speedx delta analyze; do
       source_dir="$root/skills/$skill"
       installed="$scratch/user/$catalog/skills/$skill"
       test -d "$installed" && cmp "$installed/SKILL.md" "$source_dir/SKILL.md"
@@ -42,4 +42,4 @@ if SPEEDX_INSTALL_HOME="$scratch/other" SPEEDX_CODEX_DIR="$scratch/other-codex" 
 fi
 test "$(readlink "$scratch/other/.agents/skills/zm")" = "$root/skills/smr"
 grep -q 'Different skill' "$scratch/log"
-printf 'Verified ten skills in both catalogs across two installs. Existing Claude rules preserved.\n'
+printf 'Verified eleven skills in both catalogs across two installs. Existing Claude rules preserved.\n'

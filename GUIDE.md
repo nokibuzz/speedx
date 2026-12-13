@@ -13,6 +13,27 @@ Keep the example exactly as written. Read back both lines and report the result.
 
 Open `demo.md`. Only the example should contain the extra “e”. Expect a short confirmation with evidence. A routine edit should need no planning interview.
 
+## Triage a Jira ticket
+
+In the relevant project, start with a key or a link. Add a merge request or a fact from your environment when useful.
+
+```text
+$analyze APP-20
+$analyze APP-20 Compare with MR !42 and my local changes. QA tested staging only.
+```
+
+Use one prompt at a time. The agent needs authorized Jira access to read a live ticket, identify your account and search related issues. MR links need access to the code host. Without those connections, paste the relevant details. Try this offline example.
+
+```text
+$analyze APP-20 is open and assigned to Max. I am @ana.
+Latest comment from QA: "@ana is the fix live?"
+MR !42 merged. Staging passed. The production rollout is pending.
+```
+
+**Reply on APP-20.** QA asked you directly. Suggested reply — “MR !42 passed staging. Production rollout is still pending.”
+
+Expect one next action. A product decision goes to the PO, technical ownership to the team lead. A code gap can produce a ready-to-use `$speedx` prompt. An answered mention can mean no action. Analyze leaves Jira and code unchanged.
+
 ## A second review
 
 Use these two prompts in the same chat.

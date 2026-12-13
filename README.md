@@ -1,10 +1,10 @@
 # Speedx
 
-Ten agent skills for Codex, Claude Code and Cursor. Spend less time reading updates, repeating context and reviewing the same work twice.
+Eleven agent skills for Codex, Claude Code and Cursor. Spend less time reading updates, repeating context and reviewing the same work twice.
 
-**`$speedx` is the main command.** Describe the result you want. The agent makes the change, checks it and reports the evidence. Use the other nine skills directly for specific steps.
+**`$speedx` is the main command.** Describe the result you want. The agent makes the change, checks it and reports the evidence. Use individual skills directly for specific steps.
 
-[Browse all ten on skills.sh](https://www.skills.sh/nokibuzz/speedx) · [Try the examples](GUIDE.md)
+[Browse the suite on skills.sh](https://www.skills.sh/nokibuzz/speedx) · [Try the examples](GUIDE.md)
 
 ## Install for one project
 
@@ -26,6 +26,7 @@ Expect one file and a short confirmation. Use [the guide](GUIDE.md) to try a sec
 | When you need to… | Use |
 |---|---|
 | Finish a task and verify the result | [speedx](skills/speedx/SKILL.md) |
+| Find your next action on a Jira ticket | [analyze](skills/analyze/SKILL.md) |
 | Get a short answer in your language | [zm](skills/zm/SKILL.md) |
 | Check model choice and effort before work | [wtu](skills/wtu/SKILL.md) |
 | Turn dictation into a testable request | [brief](skills/brief/SKILL.md) |

@@ -9,6 +9,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import analyze
 from tracecheck import accepts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,13 @@ CHECKS = {
 }
 
 
+TASKS.update({name: case[0] for name, case in analyze.CASES.items()})
+CHECKS.update({name: case[1] for name, case in analyze.CASES.items()})
+
+
 def prepare(name, work):
+    if name in analyze.CASES:
+        return analyze.prepare_case(name, work)
     if name == "speedx":
         (work / "README.md").write_text("# Speeedx\n\nExample: Speeedx\n")
         (work / "check.py").write_text(
@@ -97,6 +104,8 @@ def prepare(name, work):
 def artifacts(name, work, messages, output):
     answer = (output / "answer.md").read_text()
     lower = answer.lower()
+    if name in analyze.CASES:
+        return analyze.score(name, lower, messages)
     if name == "zm":
         return {"counts": "9" in answer and bool(re.search(r"\b(1|jed[a-z]*)\b", lower)),
                 "platform": "linux" in lower, "short": len(answer.split()) <= 45}
@@ -140,7 +149,7 @@ def artifacts(name, work, messages, output):
         output.joinpath("AGENTS.md").write_text(guide)
         # A later command in the same shell call can fail after the check succeeds.
         # Match the final receipt as a full line so reading the script cannot pass.
-        receipt = "Verified ten skills in both catalogs across two installs. Existing Claude rules preserved."
+        receipt = "Verified eleven skills in both catalogs across two installs. Existing Claude rules preserved."
         return {"existing_note": "keep public docs in English" in guide,
                 "documented_check": "checks/install-check.sh" in guide,
                 "check_observed": any(receipt in msg.get("aggregated_output", "").splitlines()
@@ -172,9 +181,10 @@ def trial(name, mode, args):
         prompt = ("This is an isolated authorized evaluation. Use the selected model. "
                   "Only work in the fixture. Respond in English unless asked otherwise.\n")
         if mode == "skill":
-            skill_dir = work / ".speedx-skill" / name
-            shutil.copytree(ROOT / "skills" / name, skill_dir)
-            prompt += f"Skill directory: {skill_dir}\n" + (skill_dir / "SKILL.md").read_text() + f"\nUse ${name}.\n"
+            skill = "analyze" if name in analyze.CASES else name
+            skill_dir = work / ".speedx-skill" / skill
+            shutil.copytree(ROOT / "skills" / skill, skill_dir)
+            prompt += f"Skill directory: {skill_dir}\n" + (skill_dir / "SKILL.md").read_text() + f"\nUse ${skill}.\n"
         prompt += TASKS[name] + "\n" + context
         cmd = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
                "-m", args.model, "-c", 'model_reasoning_effort="low"', "-s",
@@ -203,7 +213,7 @@ def trial(name, mode, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["skill", "baseline", "both"], default="skill")
-    parser.add_argument("--case", choices=list(TASKS), action="append")
+    parser.add_argument("--case", choices=[*TASKS, "analyze"], action="append")
     parser.add_argument("--output", type=Path, required=True, help="New report directory outside the repository")
     parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--jobs", type=int, choices=range(1, 6), default=2)
@@ -213,7 +223,9 @@ def main():
         parser.error("Choose an output directory outside the checkout for local transcripts")
     args.output.mkdir(parents=True, exist_ok=False)
     modes = ["baseline", "skill"] if args.mode == "both" else [args.mode]
-    cases = [(name, mode) for name in args.case or TASKS for mode in modes]
+    names = dict.fromkeys(n for group in args.case or TASKS
+                          for n in (analyze.CASES if group == "analyze" else [group]))
+    cases = [(name, mode) for name in names for mode in modes]
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         passed = list(pool.map(lambda pair: trial(*pair, args), cases))
     print("Score each answer against human_rubric in metrics.json; the exit code covers automatic checks only.")

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Analyze"
+  short_description: "Find the next action on a Jira ticket"
+policy:
+  allow_implicit_invocation: false
