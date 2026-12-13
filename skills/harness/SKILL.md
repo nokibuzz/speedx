@@ -3,7 +3,9 @@ name: harness
 description: "Discover and verify a project's real setup and checks, then leave a compact guide for the next agent. Invoke explicitly as $harness or /harness."
 ---
 
-# harness
+# Speedx · Harness
+
+Use the project’s documentation language for the guide and the user’s language for the reply. If the guide already has an accurate check, run it once and reuse that section. Skip unrelated discovery. Inspect the resulting artifact as well as the exit status. Keep machine-specific paths and secrets out of shared instructions.
 
 Read existing agent instructions, project manifests, relevant scripts and CI configuration. Identify the working directory, prerequisites, commands, and expected evidence for the task. Prefer the entry point contributors actually use. Run the cheapest representative check safely in an isolated fixture if a command would change a user's machine. Never run an installer against the real home or deploy a project merely to document it.
 

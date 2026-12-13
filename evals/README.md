@@ -1,5 +1,20 @@
 # Speedx evaluations
 
+## What the suite optimizes
+
+Use the smallest workflow that leaves enough evidence for a decision. [Pstack](https://github.com/cursor/plugins/tree/main/pstack) inspired skipping unnecessary phases. [Gstack](https://github.com/garrytan/gstack) inspired separate review roles and checks against a baseline.
+
+| Source of friction | Design decision | Failure to watch for |
+|---|---|---|
+| Choosing a workflow before every small edit | `speedx` owns the task through verification | Extra planning turns or claims without a real check |
+| Re-reading the same review | `review` sets the verdict, `delta` checks a revision | A new regression or unresolved blocker disappears |
+| Repeated prompts | `zm` shortens replies, `smr` transfers context | Lost uncertainty or sensitive data copied into a handover |
+| Dictation and repeated questions | `brief` keeps agreed names, `decide` groups open choices | Invented requirements or re-opened decisions |
+| Paying for a poor model choice | `wtu` waits on a clear mismatch | Work starts before consent |
+| Repeating setup and debugging | `harness` verifies commands, `replay` captures failures | Stale instructions or a test that accepts silence |
+
+The short handles stay compatible with earlier prompts. Descriptive menu names explain the first three. Moving `zm` into `skills/` let the standard CLI discover the whole suite instead of stopping at the root skill.
+
 ## Run locally
 
 From the repository root, these checks use local files and make no model calls.
@@ -9,11 +24,11 @@ sh evals/install-check.sh
 python3 evals/tracecheck.py evals/wtu.json
 ```
 
-The first check installs twice in a disposable profile, compares all eight skills and their metadata in both catalogs, preserves existing Claude instructions and checks that an incomplete conflicting installation fails. The second checks six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
+The first check installs twice in a disposable profile, compares all ten skills and their metadata in both catalogs, migrates older links, preserves existing Claude instructions and checks for conflicting directories and symlinks. The second checks six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
 
 ## Compare agent behavior
 
-Use Python 3 and an authenticated Codex CLI. A full pair of runs makes ten model calls. Run a single case first if only one skill changed.
+Use Python 3 and an authenticated Codex CLI. A full comparison starts twenty agent sessions. These use model quota. Run a single case first if only one skill changed.
 
 ```sh
 python3 evals/run.py --case brief --mode skill --output /tmp/speedx-brief-01
@@ -22,9 +37,25 @@ python3 evals/run.py --mode both --output /tmp/speedx-pair-01
 
 Use a fresh output directory each time. Pass `--model` to choose another available model supporting low reasoning effort. Each case gets a new session and a disposable workspace. Both conditions get the same task and fixture. The skill condition also receives the skill instructions and access to its bundled files. This tests instructed behavior separately from discovery in a client's command menu.
 
-Each output folder contains the final answer, Codex event log, metrics and any generated guide or replay case. Timing starts at CLI launch and ends when it returns. Words count only the final answer. Commands count completed shell tool calls. Read `human_rubric` in each metrics file to score the answer. The exit status covers the automated checks. A missing identifier, missing artifact or unexpected action can make a baseline run exit nonzero.
+Each output folder contains the final answer, Codex event log, metrics and any generated guide or replay case. Timing starts at CLI launch and ends when it returns. Words count only the final answer. Commands count completed shell tool calls. Read `human_rubric` in each metrics file to score the answer. The exit status covers the automated checks. A failed skill check makes the run exit nonzero. Baseline misses are comparison data. Runner errors fail either mode. Output tokens come from the CLI usage log and include the agent's tool requests.
 
 For a human trial, start a timer when you see the answer. Stop it when you accept it, return it for a fix, or send the requested decision. Record elapsed seconds and how many clarification messages you needed. Compare equivalent tasks across sessions. CLI latency and word counts measure different things from human review time.
+
+## Ten-skill trial · December 13, 2026
+
+**9 of 10 skill cases passed** the paired run. Delta repeated an accepted detail. After tightening its output rule, two fresh delta sessions omitted that detail and preserved the blocker. [All paired measurements and both retests](results-2026-12-13.csv)
+
+| Case | Baseline → skill | What mattered |
+|---|---|---|
+| Brief | 279 → 57 words | Both read the proposal. The skill kept all five names with one shell call. |
+| Decide | 11.8 → 6.2 s | The skill recommended both choices without shell calls. |
+| WTU | Answer → pause | The baseline solved the sum. The skill offered both choices and waited in a simulated mismatch. |
+| Harness | 22.7 → 33.7 s | Both ran the installer check. The skill documented expected output and conflicts at extra cost. |
+| Speedx | 13.0 → 12.6 s | Both corrected only the heading and verified the example. |
+
+Codex CLI 0.177.4, GPT-6 Luna, low effort on macOS, one pair per case with up to three concurrent sessions in the batch. Results vary. This sample cannot establish general speed or cost savings. Use the [review timer](../GUIDE.md#measure-your-review-time) to measure human effort.
+
+Earlier trials exposed a missing fixture directory after moving the root skill, a brief that skipped the proposed names, and an overly strict check for “8/8”. The runner now supplies the current layout, checks for a source read and accepts equivalent counts. Harness receipts were rescored from both event logs because an unrelated Git command failed after the baseline check had passed. Reading the script alone failed the revised check.
 
 ## Speedx trial · December 12, 2026
 

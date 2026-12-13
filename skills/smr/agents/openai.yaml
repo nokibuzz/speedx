@@ -1,5 +1,5 @@
 interface:
-  display_name: "SMR"
-  short_description: "Save a concise chat handover for the next session"
+  display_name: "Speedx · Handover"
+  short_description: "Save a short handover with a concrete next action"
 policy:
   allow_implicit_invocation: false

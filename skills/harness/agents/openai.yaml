@@ -1,5 +1,5 @@
 interface:
-  display_name: "Harness"
+  display_name: "Speedx · Harness"
   short_description: "Record verified setup and project checks"
 policy:
   allow_implicit_invocation: false

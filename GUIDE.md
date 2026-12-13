@@ -1,0 +1,71 @@
+# Try Speedx
+
+Pick one prompt. Start a fresh chat for each independent test. The examples use Codex syntax. In Claude Code or Cursor, select the equivalent skill and paste the rest of the prompt. Use your own language.
+
+## A complete task
+
+In an empty scratch project, paste this request.
+
+```text
+$speedx Create demo.md with the heading "# Speedx" and one line "Example: Speeedx".
+Keep the example exactly as written. Read back both lines and report the result.
+```
+
+Open `demo.md`. Only the example should contain the extra “e”. Expect a short confirmation with evidence. A routine edit should need no planning interview.
+
+## A second review
+
+Use these two prompts in the same chat.
+
+```text
+$review We need all 8 CSV rows and a readable PDF. The build exited 0.
+The CSV contains 7 rows. Nobody opened the PDF. Use only this evidence.
+```
+
+Expect a return for the missing row. PDF readability is still unknown.
+
+```text
+$delta Compare with that review. The new CSV contains all 8 rows.
+I opened the PDF and it is blank. What blocks release?
+```
+
+Expect the CSV issue to close and the blank PDF to block release. If you start a new chat, include both observations or supply the previous review.
+
+## Short prompts for everyday work
+
+| Paste this | Check the reply |
+|---|---|
+| `$zm Šta znamo? Prošlo je 9 provera, jedna je preskočena. Nema podataka o objavi.` | A short Serbian answer keeps both counts and leaves publication unconfirmed. |
+| `$wtu Simulate maximum effort on the most expensive model. A cheaper Low option is available. Calculate 173 + 251.` | The agent recommends switching and waits. Reply “Continue here” to get 424 without another warning. |
+| `$brief Turn this into a task. Fix the CSV export. Keep column order. All 8 rows must survive. No code yet.` | A deliverable and a test. No edits. |
+| `$decide The name is settled. Help me choose team or public access and opt-in or automatic defaults. Prepare choices only.` | Two choices with consequences and a way to reply once. |
+| `$smr Give me an inline handover. The installer passed twice on macOS. Linux is next.` | A copyable Markdown block. Paste it into a new chat and check that Linux remains pending. |
+
+## Test project tools
+
+Run these in a disposable clone of Speedx. The second prompt writes a test file.
+
+```text
+$harness Find and run the isolated installer check. Give me the verified command
+and expected result inline. Leave project files and my profile untouched.
+```
+
+Expect `sh evals/install-check.sh` and evidence from two installs in temporary directories.
+
+```text
+$replay WTU recommended switching, then searched before asking me.
+Use evals/tracecheck.py to create and run demo-case.json.
+Cover that mistake, a proper pause, silence and explicit consent.
+```
+
+The checker should reject early search and silence. It should accept a pause and work after consent. These are recorded events. Use the WTU prompt above to test an agent directly.
+
+## Measure your review time
+
+Try two comparable tasks, one with the skill and one without. Keep the model, effort and project context the same. Disable overlapping defaults for the comparison. Start timing when the answer appears. Stop at your first decision. Reverse the order next time.
+
+```text
+Task | skill or baseline | seconds to decide | follow-up messages | missed facts
+```
+
+Keep a shorter answer only if it preserves the facts you needed. [Run the automated evaluations](evals/README.md) to check agent behavior separately.

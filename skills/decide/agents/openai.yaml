@@ -1,5 +1,5 @@
 interface:
-  display_name: "Decide"
+  display_name: "Speedx · Decide"
   short_description: "Batch choices that require human input"
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Replay"
+  display_name: "Speedx · Replay"
   short_description: "Capture a chat failure as a regression test"
 policy:
   allow_implicit_invocation: false

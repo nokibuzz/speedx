@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Quick answer"
+  short_description: "Lead with the result and keep only decision-critical facts"
+policy:
+  allow_implicit_invocation: false

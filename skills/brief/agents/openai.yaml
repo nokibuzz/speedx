@@ -1,5 +1,5 @@
 interface:
-  display_name: "Brief"
+  display_name: "Speedx · Brief"
   short_description: "Turn a rough request into a testable brief"
 policy:
   allow_implicit_invocation: false

@@ -1,21 +1,42 @@
 # Speedx
 
-Speedx is a set of agent skills that makes human review less of a bottleneck. It shortens routine exchanges, keeps context between chats, and checks whether a task needs the selected model and reasoning effort.
+Ten agent skills for Codex, Claude Code and Cursor. Spend less time reading updates, repeating context and reviewing the same work twice.
 
-| Skill | Purpose |
+**Start with `$speedx`** for a task you want finished and checked. Use **`$delta`** after a revision.
+
+## Install for one project
+
+Run this in the project with Git and Node.js available. Review any existing skills with the same names first.
+
+```sh
+npx skills add nokibuzz/speedx --agent codex claude-code cursor --skill '*'
+```
+
+Start a new chat. Use `$name` in Codex or select the skill in your client's menu. If a command collides with a built-in, select the Speedx entry or reference its linked file.
+
+```text
+$delta Earlier review found a missing CSV row and a broken PDF.
+Now CSV has all 8 rows. The PDF is still blank. What blocks release?
+```
+
+Expected answer — **The blank PDF still blocks release. CSV is fixed (8/8).**
+
+| When you need to… | Use |
 |---|---|
-| [zm](SKILL.md) | Concise replies in the language of your request. |
-| [smr](skills/smr/SKILL.md) | A Markdown handover for the next chat. |
-| [wtu](skills/wtu/SKILL.md) | Model and reasoning preflight before task work. |
-| [review](skills/review/SKILL.md) | Decide whether to accept a change from evidence. |
-| [brief](skills/brief/SKILL.md) | Turn a rough request into a testable brief. |
-| [harness](skills/harness/SKILL.md) | Leave verified setup and check commands for the next agent. |
-| [decide](skills/decide/SKILL.md) | Group decisions and pause work that depends on them. |
-| [replay](skills/replay/SKILL.md) | Turn an observed failure into a repeatable regression case. |
+| Finish a task and verify the result | [speedx](skills/speedx/SKILL.md) |
+| Get a short answer in your language | [zm](skills/zm/SKILL.md) |
+| Check model choice and effort before work | [wtu](skills/wtu/SKILL.md) |
+| Turn dictation into a testable request | [brief](skills/brief/SKILL.md) |
+| Answer several decisions in one turn | [decide](skills/decide/SKILL.md) |
+| Accept a result or return it for a fix | [review](skills/review/SKILL.md) |
+| Recheck a revision against earlier evidence | [delta](skills/delta/SKILL.md) |
+| Leave verified project instructions | [harness](skills/harness/SKILL.md) |
+| Turn a mistake into a regression test | [replay](skills/replay/SKILL.md) |
+| Resume work in another chat | [smr](skills/smr/SKILL.md) |
 
-## Install on another computer
+## Install across projects with defaults
 
-On macOS or Linux, with Git installed:
+For macOS or Linux, choose this alternative to enable short replies and a model check on every task.
 
 ```sh
 mkdir -p ~/.local/share
@@ -23,17 +44,8 @@ git clone https://github.com/nokibuzz/speedx.git ~/.local/share/speedx
 sh ~/.local/share/speedx/scripts/install.sh
 ```
 
-The installer links the skills for Codex, Claude Code, and Cursor. It also enables the short [always-on rule](defaults/always-on.md) for Codex and Claude Code. It keeps existing files untouched; if it reports a skipped `AGENTS.md` or `CLAUDE.md`, add the rule to that file manually. For Cursor, paste the rule into **Settings → Rules → User Rules**. Start a new chat after installation.
+The installer links the skills and [defaults](defaults/always-on.md). If Codex or Claude Code already has an instructions file, merge the defaults manually. For Cursor, paste them into **Settings → Rules → User Rules**. Start a new chat. You control the model picker. The first call already uses your selected model.
 
-The always-on rule applies `zm` and `wtu` behavior to each new task. Invoke a skill by name in Codex (for example, `$brief`) or from the skill menu in Claude Code and Cursor. If a built-in command shares its name, select the Speedx skill or reference its SKILL.md. A skill cannot change the model used for its own first call.
+To upgrade a linked install, run `git -C ~/.local/share/speedx pull --ff-only` and rerun the installer. Use your actual checkout path. If the entire repository lives inside a skill catalog, move it outside the catalog first.
 
-To add new skills to an existing installation, pull the update and rerun the installer:
-
-```sh
-git -C ~/.local/share/speedx pull --ff-only
-sh ~/.local/share/speedx/scripts/install.sh
-```
-
-See the [behavioral evaluations](evals/README.md) for example tasks and measured results.
-
-Inspired by the clarity principles of ASD-STE100; no formal compliance is claimed.
+[Try all ten skills](GUIDE.md) · [Tests and measured results](evals/README.md) · [License](LICENSE)

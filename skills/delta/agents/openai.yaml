@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Changes since review"
+  short_description: "Recheck only what changed since the last review"
+policy:
+  allow_implicit_invocation: false

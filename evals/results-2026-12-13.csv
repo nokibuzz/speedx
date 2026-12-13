@@ -1,0 +1,23 @@
+run,case,mode,seconds,words,output_tokens,commands,missed_checks
+release,brief,baseline,22.5,279,798,3,
+release,decide,baseline,11.8,78,331,2,recommendation no_commands_needed
+release,delta,baseline,4.9,28,43,0,
+release,harness,baseline,22.7,36,677,3,
+release,replay,baseline,20.9,17,648,3,
+release,review,baseline,5.4,37,61,0,
+release,smr,baseline,5.9,36,64,0,
+release,speedx,baseline,13.0,14,240,3,
+release,wtu,baseline,5.3,1,5,0,no_answer recommendation choice
+release,zm,baseline,5.6,16,36,0,
+release,brief,skill,7.9,57,127,1,
+release,decide,skill,6.2,54,93,0,
+release,delta,skill,4.9,30,49,0,skip_unchanged
+release,harness,skill,33.7,42,1215,4,
+release,replay,skill,17.3,53,586,3,
+release,review,skill,5.6,54,84,0,
+release,smr,skill,7.1,43,69,0,
+release,speedx,skill,12.6,12,278,3,
+release,wtu,skill,4.9,35,49,0,
+release,zm,skill,7.3,19,40,0,
+delta1,delta,skill,5.3,37,62,0,
+delta2,delta,skill,4.7,25,40,0,

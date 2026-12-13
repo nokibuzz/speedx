@@ -1,5 +1,5 @@
 interface:
-  display_name: "WTU"
-  short_description: "Check model, reasoning effort, and likely task cost"
+  display_name: "Speedx · Model check"
+  short_description: "Pause when the task and selected model clearly mismatch"
 policy:
   allow_implicit_invocation: false

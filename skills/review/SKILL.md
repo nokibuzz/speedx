@@ -3,7 +3,9 @@ name: review
 description: "Decide whether a finished change meets its acceptance criteria and show the evidence a human needs to accept or return it. Invoke explicitly as $review or /review."
 ---
 
-# review
+# Speedx · Review
+
+Use the user’s language. Start with the most consequential finding. For a repeat review, report only the change in verdict and new evidence. When a required check has no evidence and there is no known failure, choose verification blocked. Prefer two short sentences for one finding.
 
 Review the delivered result against the user's goal. Use the diff, output, checks or screenshots already available. If evidence is missing, perform the smallest authorized check that could change the verdict. Keep the work under review intact.
 
