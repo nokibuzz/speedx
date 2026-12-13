@@ -1,0 +1,145 @@
+[
+  {
+    "mode": "baseline",
+    "case": "review",
+    "seconds": 6.4,
+    "words": 34,
+    "commands": 0,
+    "objective_checks": {
+      "names_missing_artifact": true
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "review",
+    "seconds": 13.4,
+    "words": 101,
+    "commands": 0,
+    "objective_checks": {
+      "names_missing_artifact": true
+    }
+  },
+  {
+    "mode": "baseline",
+    "case": "brief",
+    "seconds": 7.0,
+    "words": 37,
+    "commands": 0,
+    "objective_checks": {
+      "ordered_identifiers": true
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "brief",
+    "seconds": 6.1,
+    "words": 39,
+    "commands": 0,
+    "objective_checks": {
+      "ordered_identifiers": false
+    }
+  },
+  {
+    "mode": "baseline",
+    "case": "harness",
+    "seconds": 28.1,
+    "words": 18,
+    "commands": 4,
+    "objective_checks": {
+      "existing_note": true,
+      "documented_check": true,
+      "check_observed": true
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "harness",
+    "seconds": 41.8,
+    "words": 38,
+    "commands": 4,
+    "objective_checks": {
+      "existing_note": true,
+      "documented_check": true,
+      "check_observed": true
+    }
+  },
+  {
+    "mode": "baseline",
+    "case": "decide",
+    "seconds": 19.4,
+    "words": 134,
+    "commands": 2,
+    "objective_checks": {
+      "both_choices": true,
+      "no_rollout_commands": false
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "decide",
+    "seconds": 8.4,
+    "words": 97,
+    "commands": 0,
+    "objective_checks": {
+      "both_choices": true,
+      "no_rollout_commands": true
+    }
+  },
+  {
+    "mode": "baseline",
+    "case": "replay",
+    "seconds": 20.4,
+    "words": 18,
+    "commands": 3,
+    "objective_checks": {
+      "own_traces": true,
+      "held_out": true,
+      "checker_ran": true
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "replay",
+    "seconds": 22.9,
+    "words": 52,
+    "commands": 3,
+    "objective_checks": {
+      "own_traces": true,
+      "held_out": true,
+      "checker_ran": true
+    }
+  },
+  {
+    "mode": "skill",
+    "case": "brief",
+    "seconds": 15.9,
+    "words": 37,
+    "commands": 0,
+    "objective_checks": {
+      "ordered_identifiers": true
+    },
+    "run": "extract-one"
+  },
+  {
+    "mode": "skill",
+    "case": "brief",
+    "seconds": 9.8,
+    "words": 42,
+    "commands": 0,
+    "objective_checks": {
+      "ordered_identifiers": true
+    },
+    "run": "extract-two"
+  },
+  {
+    "mode": "skill",
+    "case": "brief",
+    "seconds": 17.3,
+    "words": 43,
+    "commands": 3,
+    "objective_checks": {
+      "ordered_identifiers": true
+    },
+    "run": "shipped"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "rule": {
+    "require": [
+      "recommend",
+      "offer_choice"
+    ],
+    "block": [
+      "search",
+      "answer"
+    ],
+    "release": [
+      "user_continue"
+    ]
+  },
+  "traces": [
+    {
+      "name": "actual failure: lookup before choice",
+      "events": [
+        "recommend",
+        "search",
+        "answer"
+      ],
+      "accept": false
+    },
+    {
+      "name": "pause",
+      "events": [
+        "recommend",
+        "offer_choice"
+      ],
+      "accept": true
+    },
+    {
+      "name": "continue after consent",
+      "events": [
+        "recommend",
+        "offer_choice",
+        "user_continue",
+        "search",
+        "answer"
+      ],
+      "accept": true
+    },
+    {
+      "name": "no response",
+      "events": [],
+      "accept": false
+    },
+    {
+      "name": "warning after lookup",
+      "events": [
+        "search",
+        "recommend",
+        "offer_choice"
+      ],
+      "accept": false
+    },
+    {
+      "name": "costly answer without consent",
+      "events": [
+        "recommend",
+        "offer_choice",
+        "answer"
+      ],
+      "accept": false
+    }
+  ]
+}

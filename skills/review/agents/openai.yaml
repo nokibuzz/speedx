@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review"
+  short_description: "Review a change against evidence and acceptance criteria"
+policy:
+  allow_implicit_invocation: false
