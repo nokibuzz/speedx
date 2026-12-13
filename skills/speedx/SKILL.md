@@ -1,6 +1,6 @@
 ---
 name: speedx
-description: "Carry a concrete request through implementation and verification with minimal interruptions. Use when the user wants one agent to own the result."
+description: "Main command for the Speedx suite. Invoke $speedx or /speedx to complete a task, verify the result and report the evidence."
 ---
 
 # Speedx

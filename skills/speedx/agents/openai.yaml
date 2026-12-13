@@ -1,5 +1,5 @@
 interface:
   display_name: "Speedx"
-  short_description: "Finish a task with one review and only essential decisions"
+  short_description: "Main command to complete a task and verify the result"
 policy:
   allow_implicit_invocation: false

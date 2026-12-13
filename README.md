@@ -2,7 +2,7 @@
 
 Ten agent skills for Codex, Claude Code and Cursor. Spend less time reading updates, repeating context and reviewing the same work twice.
 
-**Start with `$speedx`** for a task you want finished and checked. Use **`$delta`** after a revision.
+**`$speedx` is the main command.** Describe the result you want. The agent makes the change, checks it and reports the evidence. Use the other nine skills directly for specific steps.
 
 [Browse all ten on skills.sh](https://www.skills.sh/nokibuzz/speedx) · [Try the examples](GUIDE.md)
 
@@ -17,11 +17,11 @@ npx skills add nokibuzz/speedx --agent codex claude-code cursor --skill '*'
 Start a new chat. Use `$name` in Codex or select the skill in your client's menu. If a command collides with a built-in, select the Speedx entry or reference its linked file.
 
 ```text
-$delta Earlier review found a missing CSV row and a broken PDF.
-Now CSV has all 8 rows. The PDF is still blank. What blocks release?
+$speedx In this empty scratch project, create demo.md with just the heading
+"# Speedx". Read it back and confirm the exact text.
 ```
 
-Expected answer — **The blank PDF still blocks release. CSV is fixed (8/8).**
+Expect one file and a short confirmation. Use [the guide](GUIDE.md) to try a second review with `$delta`.
 
 | When you need to… | Use |
 |---|---|

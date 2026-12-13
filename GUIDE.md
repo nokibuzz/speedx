@@ -1,6 +1,6 @@
 # Try Speedx
 
-Pick one prompt. Start a fresh chat for each independent test. The examples use Codex syntax. In Claude Code or Cursor, select the equivalent skill and paste the rest of the prompt. Use your own language.
+Start with `$speedx`, the main command. Pick a specialist skill when you only need one step. Start a fresh chat for each independent test. The examples use Codex syntax. In Claude Code or Cursor, select the equivalent skill and paste the rest of the prompt. Use your own language.
 
 ## A complete task
 
