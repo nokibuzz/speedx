@@ -6,12 +6,15 @@ Open the project root in **one** of Codex, Claude Code or Cursor. Paste this onc
 Install Speedx in this project for Codex, Claude Code and Cursor.
 Use a reviewed local copy of https://github.com/nokibuzz/speedx if available.
 Otherwise clone it into a separate temporary directory if allowed.
-From the project root, run Python 3 on the copy's scripts/setup.py
-with --project . --dry-run, then --project ., then --project . --check.
+From this root run one command, python3 <copy>/scripts/setup.py --project .
+Use the local Python 3 launcher and substitute the actual path.
+If a sandbox blocks writing, stop and give me that exact terminal command.
 Stop on conflicts. Preserve existing rules. Do not install global tools,
 commit files, connect accounts or send project data. Report the count
 and any limitation in two lines.
 ```
+
+The command checks for conflicts before writing and reads the installed files back. Agents may ask for permission to run it. In a restricted Codex session, `.agents` can be protected even when ordinary project files are writable. A restricted Claude Code session can also deny shell commands. In that case, use the exact command in an approved terminal if your policy permits it. Keep sandbox and company protections enabled.
 
 Start a new session in each client. The setup check confirms file contents. Run a task in each client to check actual discovery.
 

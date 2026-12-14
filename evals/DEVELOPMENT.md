@@ -28,6 +28,12 @@ The template and existing-issue tasks used fewer output tokens with the skill. I
 - **Debt.** The agent used the template headings in order and marked the label as pending. An existing issue prevented a duplicate draft. No live label, issue submission or account was used.
 - **Effort.** An initial low-effort skill run passed four of six checks. A later low-effort run passed two. Failures included stopping before the handler, repeating the decision question and claiming a missing code edit. For service discovery and implementation, start at medium effort and verify an actual test receipt. The suite does not change the selected model.
 
+## Setup smoke tests
+
+A fresh project install via the public skills CLI matched all 14 source directories in both catalogs. The separate Python installer set up 63 files in a disposable workspace and a second check changed zero files. A Claude Code session with an approved local copy and permission for the exact installer command completed the one-prompt setup. A restricted Codex session blocked writes to `.agents`. Running the same command in a normal terminal worked. The [setup guide](../SETUP.md) includes this fallback.
+
+The [CI workflow](https://github.com/nokibuzz/speedx/actions/workflows/setup.yml) tests local file operations and recorded traces on Windows, macOS and Linux. It does not sign in to an agent or Jira.
+
 ## Reproduce
 
 Use a fresh profile and a new report directory. The paired run starts 12 agent sessions.
