@@ -1,6 +1,6 @@
 ---
 name: delta
-description: "Review a revision against a known prior checkpoint. Use after a fix or second draft to decide which previous findings still apply."
+description: "Recheck a revision against previous findings."
 ---
 
 # Speedx · Changes since review

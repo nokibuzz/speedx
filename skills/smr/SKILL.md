@@ -1,6 +1,6 @@
 ---
 name: smr
-description: "Transfer the current conversation to a new agent or chat with a compact Markdown handover. Invoke as $smr or /smr."
+description: "Hand off verified context and the next action to another chat."
 ---
 
 # Speedx · Handover

@@ -1,6 +1,6 @@
 ---
 name: wtu
-description: "Check model fit and reasoning effort before doing the user's task. Invoke explicitly as $wtu or /wtu."
+description: "Check model fit and pause on a clear effort mismatch."
 ---
 
 # Speedx · Model check

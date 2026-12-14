@@ -1,6 +1,6 @@
 ---
 name: harness
-description: "Discover and verify a project's real setup and checks, then leave a compact guide for the next agent. Invoke explicitly as $harness or /harness."
+description: "Verify and document project setup and checks."
 ---
 
 # Speedx · Harness

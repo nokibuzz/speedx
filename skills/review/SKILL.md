@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Decide whether a finished change meets its acceptance criteria and show the evidence a human needs to accept or return it. Invoke explicitly as $review or /review."
+description: "Accept, return or block a change based on evidence."
 ---
 
 # Speedx · Review

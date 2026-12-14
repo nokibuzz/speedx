@@ -1,6 +1,6 @@
 ---
 name: brief
-description: "Turn a rough request or dictated follow-up into a testable brief. Invoke explicitly as $brief or /brief."
+description: "Turn dictation or rough requirements into a testable brief."
 ---
 
 # Speedx · Brief

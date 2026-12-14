@@ -61,8 +61,7 @@ for catalog in "$shared" "$claude"; do
     fi
     if ! cmp -s "$source_dir/SKILL.md" "$target/SKILL.md" ||
        ! cmp -s "$source_dir/agents/openai.yaml" "$target/agents/openai.yaml" ||
-       { [ -f "$source_dir/scripts/read_handles.py" ] &&
-         ! cmp -s "$source_dir/scripts/read_handles.py" "$target/scripts/read_handles.py"; }; then
+       { [ -d "$source_dir/scripts" ] && ! diff -qr "$source_dir/scripts" "$target/scripts" >/dev/null; }; then
       printf 'Different skill at %s. Keep it or move it before retrying.\n' "$target" >&2
       exit 1
     fi

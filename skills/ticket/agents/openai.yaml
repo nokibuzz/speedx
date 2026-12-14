@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Ticket"
+  short_description: "Route a ticket to its service and verify the change"
+policy:
+  allow_implicit_invocation: false

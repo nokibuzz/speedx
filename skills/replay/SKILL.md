@@ -1,6 +1,6 @@
 ---
 name: replay
-description: "Turn a failure observed in chat into a repeatable regression case with an observable pass or fail. Invoke explicitly as $replay or /replay."
+description: "Reproduce a workflow failure as a regression test."
 ---
 
 # Speedx · Replay

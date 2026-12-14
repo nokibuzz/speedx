@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: "Triage one Jira issue from a key, link or pasted ticket. Check who owes the next action against comments, app behavior, local changes, a merge request and related issues. Invoke as $analyze or /analyze."
+description: "Triage a Jira issue, mentions and MR evidence without edits."
 ---
 
 # Speedx · Analyze

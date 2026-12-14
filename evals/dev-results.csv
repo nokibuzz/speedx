@@ -1,0 +1,34 @@
+trial,effort,case,mode,seconds,words,commands,input_tokens,cached_input_tokens,output_tokens,missed_checks
+initial,low,service-map,baseline,21.6,14,4,91405,85111,759,check
+initial,low,tech-debt,baseline,10.3,52,2,43246,38168,258,
+initial,low,tech-debt-covered,baseline,50.0,51,6,230586,216603,2159,
+initial,low,ticket-auto,baseline,10.0,51,2,43273,38151,215,service
+initial,low,ticket-choice,baseline,11.0,54,2,43539,41866,311,choice
+initial,low,ticket-code,baseline,9.9,25,2,44796,39071,267,helper regression tests_ran
+initial,low,service-map,skill,27.6,29,5,113813,106045,983,
+initial,low,tech-debt,skill,14.7,54,4,45994,43424,513,
+initial,low,tech-debt-covered,skill,9.8,63,2,45578,39727,274,short
+initial,low,ticket-auto,skill,4.0,21,0,14439,9472,31,loaded_issue service boundary
+initial,low,ticket-choice,skill,5.6,78,0,15724,9472,103,
+initial,low,ticket-code,skill,22.9,33,4,100151,92375,835,
+revision,low,service-map,skill,25.8,30,3,81832,74099,907,
+revision,low,tech-debt,skill,10.2,53,2,45912,43550,222,pending
+revision,low,tech-debt-covered,skill,9.0,7,2,45971,39965,260,
+revision,low,ticket-auto,skill,10.2,40,2,44327,38603,234,service
+revision,low,ticket-choice,skill,4.4,38,0,15776,9472,49,asks
+revision,low,ticket-code,skill,12.4,38,2,49296,42022,418,helper regression tests_ran
+comparison,medium,service-map,baseline,23.1,17,4,76949,70343,907,owner check
+comparison,medium,tech-debt,baseline,18.7,79,3,58934,53228,756,
+comparison,medium,tech-debt-covered,baseline,19.5,44,3,84696,69172,740,
+comparison,medium,ticket-auto,baseline,15.7,50,5,73115,67589,442,
+comparison,medium,ticket-choice,baseline,18.9,76,4,74004,68031,690,
+comparison,medium,ticket-code,baseline,18.1,26,3,76192,69989,653,regression tests_ran
+comparison,medium,service-map,skill,28.4,23,3,88870,82709,1042,
+comparison,medium,tech-debt,skill,10.4,66,2,46181,40087,338,
+comparison,medium,tech-debt-covered,skill,4.3,9,0,15198,13056,47,
+comparison,medium,ticket-auto,skill,14.2,42,2,45710,39295,488,
+comparison,medium,ticket-choice,skill,23.8,52,4,84105,75963,698,
+comparison,medium,ticket-code,skill,28.8,36,5,123133,113696,1128,
+retest,medium,service-map,skill,27.7,41,4,95621,88350,1062,
+retest,medium,ticket-auto,skill,15.1,51,3,61380,54809,524,
+retest,medium,ticket-code,skill,22.4,28,3,84271,76077,787,

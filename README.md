@@ -1,32 +1,32 @@
 # Speedx
 
-Eleven agent skills for Codex, Claude Code and Cursor. Spend less time reading updates, repeating context and reviewing the same work twice.
+**14 skills for Codex, Claude Code and Cursor.** Start with a Jira key, find the service that owns the behavior and review one next action. Use `$speedx` to implement and verify a change.
 
-**`$speedx` is the main command.** Describe the result you want. The agent makes the change, checks it and reports the evidence. Use individual skills directly for specific steps.
+[One-prompt setup](SETUP.md) · [Examples](GUIDE.md) · [Skills catalog](https://www.skills.sh/nokibuzz/speedx) · [Behavioral evaluations](evals/README.md)
 
-[Browse the suite on skills.sh](https://www.skills.sh/nokibuzz/speedx) · [Try the examples](GUIDE.md)
+## Try the workflow
 
-## Install for one project
+Run [project setup](SETUP.md) once and open a fresh chat. With an authorized tracker, send just `PAY-42`. Without one, paste the ticket text. For example, a refund fails at its upper limit.
 
-Run this in the project with Git and Node.js available. Review any existing skills with the same names first.
+| You send | The agent should do |
+|---|---|
+| `PAY-42` | Trace the route to the owning handler and suggest a next step without edits. |
+| `$speedx Implement PAY-42 locally` | Reuse the service’s validation helper and test the boundary. |
+| `$tech-debt Draft the follow-up using debt.md` | Check for duplicates and propose labels for approval. |
 
-```sh
-npx skills add nokibuzz/speedx --agent codex claude-code cursor --skill '*'
-```
+The default rules stay short. Only load the skill needed for the task. The installer leaves existing project guidance in place and supports removal.
 
-Start a new chat. Use `$name` in Codex or select the skill in your client's menu. If a command collides with a built-in, select the Speedx entry or reference its linked file.
+## Skills
 
-```text
-$speedx In this empty scratch project, create demo.md with just the heading
-"# Speedx". Read it back and confirm the exact text.
-```
-
-Expect one file and a short confirmation. Use [the guide](GUIDE.md) to try a second review with `$delta`.
+Use `$name` in Codex or the skill menu in your client. If a command conflicts with a built-in, select the Speedx entry or reference its file.
 
 | When you need to… | Use |
 |---|---|
 | Finish a task and verify the result | [speedx](skills/speedx/SKILL.md) |
-| Find your next action on a Jira ticket | [analyze](skills/analyze/SKILL.md) |
+| Route a ticket to the right service and follow local conventions | [ticket](skills/ticket/SKILL.md) |
+| Locate a handler and save verified service hints | [service-map](skills/service-map/SKILL.md) |
+| Propose debt, labels and a template-based issue | [tech-debt](skills/tech-debt/SKILL.md) |
+| Check mentions, comments and MR status read-only | [analyze](skills/analyze/SKILL.md) |
 | Get a short answer in your language | [zm](skills/zm/SKILL.md) |
 | Check model choice and effort before work | [wtu](skills/wtu/SKILL.md) |
 | Turn dictation into a testable request | [brief](skills/brief/SKILL.md) |
@@ -37,7 +37,15 @@ Expect one file and a short confirmation. Use [the guide](GUIDE.md) to try a sec
 | Turn a mistake into a regression test | [replay](skills/replay/SKILL.md) |
 | Resume work in another chat | [smr](skills/smr/SKILL.md) |
 
-## Install across projects with defaults
+## Alternative installs
+
+Choose one method. For the catalog alone, run the following in a clean project with Git and Node.js. This skips project defaults. The [CLI uses telemetry](https://www.skills.sh/docs/cli).
+
+```sh
+npx skills add nokibuzz/speedx --agent codex claude-code cursor --skill '*'
+```
+
+### Linked user install
 
 For macOS or Linux, choose this alternative to enable short replies and a model check on every task.
 

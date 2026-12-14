@@ -1,6 +1,6 @@
 ---
 name: zm
-description: "Give concise replies in the user's language, with detail on demand. Activate explicitly with $zm or /zm."
+description: "Give a concise, result-first answer in the user’s language."
 ---
 
 # Speedx · Quick answer

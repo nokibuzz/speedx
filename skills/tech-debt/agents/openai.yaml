@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Tech debt"
+  short_description: "Propose a scoped follow-up with evidence and labels"
+policy:
+  allow_implicit_invocation: false

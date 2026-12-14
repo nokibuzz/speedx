@@ -1,0 +1,5 @@
+interface:
+  display_name: "Speedx · Service map"
+  short_description: "Locate the owning service and its closest check"
+policy:
+  allow_implicit_invocation: false

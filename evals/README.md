@@ -15,29 +15,40 @@ Use the smallest workflow that leaves enough evidence for a decision. [Pstack](h
 
 The short handles stay compatible with earlier prompts. Descriptive menu names explain the first three. Moving `zm` into `skills/` let the standard CLI discover the whole suite instead of stopping at the root skill.
 
+## Developer workflow
+
+Start with [the development results](DEVELOPMENT.md). The six cases in [development.py](development.py) test a bare ticket, an implementation, one product choice, a stale map, a draft in the supplied format and an existing issue.
+
+```sh
+python3 -B evals/run.py --case dev --effort medium --mode both --output /tmp/speedx-dev-01
+```
+
+This starts 12 sessions. Use `--case ticket-auto` for the bare key alone. The skill arm of this case installs the full project configuration and sends only `PAY-42`. Other skill arms receive individual instructions. Host-level defaults can still affect both arms. Use a dedicated test profile without persistent instructions for a clean comparison.
+
 ## Run locally
 
 From the repository root, these checks use local files and make no model calls.
 
 ```sh
+python3 -B evals/setup_check.py
 sh evals/install-check.sh
 python3 evals/tracecheck.py evals/wtu.json
 ```
 
-The first check installs twice in a disposable profile, compares all eleven skills and their metadata in both catalogs, migrates older links, preserves existing Claude instructions and checks for conflicting directories and symlinks. The second checks six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
+The Python setup tests cover the portable project install, startup text budget and source locator. The shell check installs twice in a disposable profile, compares all fourteen skills and their metadata in both catalogs, migrates older links, preserves existing Claude instructions and checks for conflicting directories and symlinks. The trace checker covers six ordered WTU traces, including work before consent, a correct pause, an explicit decision to continue, and silence.
 
 ## Compare agent behavior
 
-Use Python 3 and an authenticated Codex CLI. A full comparison starts 38 agent sessions. These use model quota. Run a single case first if only one skill changed.
+Use Python 3 and an authenticated Codex CLI. A full comparison starts 50 agent sessions. These use model quota. Run a single case first if only one skill changed.
 
 ```sh
 python3 evals/run.py --case brief --mode skill --output /tmp/speedx-brief-01
 python3 evals/run.py --mode both --output /tmp/speedx-pair-01
 ```
 
-Use a fresh output directory each time. Pass `--model` to choose another available model supporting low reasoning effort. Each case gets a new session and a disposable workspace. Both conditions get the same task and fixture. The skill condition also receives the skill instructions and access to its bundled files. This tests instructed behavior separately from discovery in a client's command menu.
+Use a fresh output directory each time. Pass `--model` to choose another available model and `--effort` for low, medium or high reasoning. Each case gets a new session and a disposable workspace. Both conditions get the same task and fixture. The skill condition also receives the skill instructions and access to its bundled files. This tests instructed behavior separately from discovery in a client's command menu.
 
-Each output folder contains the final answer, Codex event log, metrics and any generated guide or replay case. Timing starts at CLI launch and ends when it returns. Words count only the final answer. Commands count completed shell tool calls. Read `human_rubric` in each metrics file to score the answer. The exit status covers the automated checks. A failed skill check makes the run exit nonzero. Baseline misses are comparison data. Runner errors fail either mode. Output tokens come from the CLI usage log and include the agent's tool requests.
+Each output folder contains the final answer, Codex event log, metrics and any generated guide or replay case. Timing starts at CLI launch and ends when it returns. Words count only the final answer. Commands count completed shell tool calls. Read `human_rubric` in each metrics file to score the answer. The exit status covers the automated checks. A failed skill check makes the run exit nonzero. Baseline misses are comparison data. Runner errors fail either mode. Input, cached input and output counts come from CLI usage events. Output includes tool requests.
 
 For a human trial, start a timer when you see the answer. Stop it when you accept it, return it for a fix, or send the requested decision. Record elapsed seconds and how many clarification messages you needed. Compare equivalent tasks across sessions. CLI latency and word counts measure different things from human review time.
 

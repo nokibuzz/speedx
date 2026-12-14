@@ -1,6 +1,6 @@
 ---
 name: decide
-description: "Group the decisions a human must make and keep approved independent work moving. Invoke explicitly as $decide or /decide."
+description: "Group open decisions and wait only on dependent work."
 ---
 
 # Speedx · Decide

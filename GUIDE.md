@@ -2,6 +2,34 @@
 
 Start with `$speedx`, the main command. Pick a specialist skill when you only need one step. Start a fresh chat for each independent test. The examples use Codex syntax. In Claude Code or Cursor, select the equivalent skill and paste the rest of the prompt. Use your own language.
 
+## One ticket, one decision
+
+[Install the project defaults](SETUP.md). In a new chat, paste an authorized Jira key or link. For the offline version, provide the snapshot. Keep one ticket per chat or worktree when editing multiple branches.
+
+| Example | Expected behavior |
+|---|---|
+| `PAY-42` | Read the issue, inspect the handler and give the next action. |
+| `$ticket PAY-42 Compare the two rounding policies with me. No edits.` | One recommendation and a question about the trade-off. |
+| `$ticket Implement PAY-42 locally. Run the closest regression check.` | Match project conventions, preserve unrelated work and report the result. |
+| `$service-map Save the refund service and its test command.` | Update `.speedx/services.md` with repo-relative evidence. Recheck stale hints next time. |
+| `$tech-debt Check this diff. Draft only, using our template in debt.md.` | Identify a concrete recurring problem, check for existing issues and propose labels. |
+
+For a large Git repository the ticket skill includes `scripts/locate.py`. Give it a literal route or event name. It returns at most 12 matching tracked source paths, line numbers and nearest module directories. Check the actual handler before assigning ownership. Untracked changes require separate inspection.
+
+A template can be pasted or provided as a path. For example, try this in a new chat.
+
+```text
+$tech-debt Draft only. Both web.py and batch.py define the refund limit.
+They diverged again, 100 vs 90. No matching open issue in the supplied search.
+Use these headings exactly. Leave labels pending.
+## Symptom
+## Source paths
+## Acceptance check
+## Proposed labels
+```
+
+Review the draft. Approving a label alone never creates an issue. To authorize submission, specify the project, approved draft and permitted labels. An authorized Jira connector is required. Reuse the issue key if the same problem already has a ticket.
+
 ## A complete task
 
 In an empty scratch project, paste this request.

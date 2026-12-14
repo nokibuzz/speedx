@@ -1,0 +1,24 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Complete a task, shorten replies or check model fit.",
+      "skills": ["speedx", "zm", "wtu"]
+    },
+    {
+      "title": "Ticket to code",
+      "description": "Triage Jira, locate the owning service and separate follow-up work.",
+      "skills": ["ticket", "analyze", "service-map", "tech-debt"]
+    },
+    {
+      "title": "Decisions and review",
+      "skills": ["brief", "decide", "review", "delta"]
+    },
+    {
+      "title": "Project continuity",
+      "skills": ["harness", "replay", "smr"]
+    }
+  ]
+}

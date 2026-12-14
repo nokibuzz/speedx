@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import analyze
+import development
 from tracecheck import accepts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,13 @@ TASKS.update({name: case[0] for name, case in analyze.CASES.items()})
 CHECKS.update({name: case[1] for name, case in analyze.CASES.items()})
 
 
-def prepare(name, work):
+TASKS.update({name: case[1] for name, case in development.CASES.items()})
+CHECKS.update({name: case[2] for name, case in development.CASES.items()})
+
+
+def prepare(name, work, mode):
+    if name in development.CASES:
+        return development.prepare(name, work, mode)
     if name in analyze.CASES:
         return analyze.prepare_case(name, work)
     if name == "speedx":
@@ -104,6 +111,8 @@ def prepare(name, work):
 def artifacts(name, work, messages, output):
     answer = (output / "answer.md").read_text()
     lower = answer.lower()
+    if name in development.CASES:
+        return development.score(name, work, answer, messages)
     if name in analyze.CASES:
         return analyze.score(name, lower, messages)
     if name == "zm":
@@ -149,7 +158,7 @@ def artifacts(name, work, messages, output):
         output.joinpath("AGENTS.md").write_text(guide)
         # A later command in the same shell call can fail after the check succeeds.
         # Match the final receipt as a full line so reading the script cannot pass.
-        receipt = "Verified eleven skills in both catalogs across two installs. Existing Claude rules preserved."
+        receipt = "Verified fourteen skills in both catalogs across two installs. Existing Claude rules preserved."
         return {"existing_note": "keep public docs in English" in guide,
                 "documented_check": "checks/install-check.sh" in guide,
                 "check_observed": any(receipt in msg.get("aggregated_output", "").splitlines()
@@ -177,18 +186,22 @@ def trial(name, mode, args):
     dest.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="speedx-case-") as temp:
         work = Path(temp)
-        context = prepare(name, work)
+        context = prepare(name, work, mode)
         prompt = ("This is an isolated authorized evaluation. Use the selected model. "
                   "Only work in the fixture. Respond in English unless asked otherwise.\n")
-        if mode == "skill":
+        if mode == "skill" and name != "ticket-auto":
             skill = "analyze" if name in analyze.CASES else name
-            skill_dir = work / ".speedx-skill" / skill
+            if name in development.CASES:
+                skill = development.CASES[name][0]
+            skill_dir = work / ".agents" / "skills" / skill
             shutil.copytree(ROOT / "skills" / skill, skill_dir)
             prompt += f"Skill directory: {skill_dir}\n" + (skill_dir / "SKILL.md").read_text() + f"\nUse ${skill}.\n"
         prompt += TASKS[name] + "\n" + context
+        if name == "ticket-auto":
+            prompt = TASKS[name]
         cmd = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
-               "-m", args.model, "-c", 'model_reasoning_effort="low"', "-s",
-               "workspace-write" if name in ("brief", "harness", "replay", "speedx") else "read-only",
+               "-m", args.model, "-c", f'model_reasoning_effort="{args.effort}"', "-s",
+               "workspace-write" if name in {"brief", "harness", "replay", "speedx"} | development.WRITABLE else "read-only",
                "--json", "-o", str(dest / "answer.md"), "-"]
         start = time.monotonic()
         proc = subprocess.run(cmd, cwd=work, input=prompt, text=True, capture_output=True, timeout=240)
@@ -200,9 +213,10 @@ def trial(name, mode, args):
         items = [e["item"] for e in events if e.get("type") == "item.completed"]
         answer = (dest / "answer.md").read_text()
         results = artifacts(name, work, items, dest)
-        tokens = sum(e.get("usage", {}).get("output_tokens", 0) for e in events
-                     if e.get("type") == "turn.completed")
-        result = {"mode": mode, "output_tokens": tokens, "case": name, "seconds": elapsed, "words": len(answer.split()),
+        usage = [e["usage"] for e in events if e.get("type") == "turn.completed" and e.get("usage")]
+        counts = {key: sum(u.get(key, 0) for u in usage) if usage else None
+                  for key in ("input_tokens", "cached_input_tokens", "output_tokens")}
+        result = {"mode": mode, "model": args.model, "effort": args.effort, **counts, "case": name, "seconds": elapsed, "words": len(answer.split()),
                   "commands": sum(i["type"] == "command_execution" for i in items),
                   "objective_checks": results, "human_rubric": CHECKS[name]}
         (dest / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -213,9 +227,10 @@ def trial(name, mode, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["skill", "baseline", "both"], default="skill")
-    parser.add_argument("--case", choices=[*TASKS, "analyze"], action="append")
+    parser.add_argument("--case", choices=[*TASKS, "analyze", "dev"], action="append")
     parser.add_argument("--output", type=Path, required=True, help="New report directory outside the repository")
     parser.add_argument("--model", default="gpt-6-luna")
+    parser.add_argument("--effort", choices=["low", "medium", "high"], default="low")
     parser.add_argument("--jobs", type=int, choices=range(1, 6), default=2)
     args = parser.parse_args()
     args.output = args.output.resolve()
@@ -223,8 +238,9 @@ def main():
         parser.error("Choose an output directory outside the checkout for local transcripts")
     args.output.mkdir(parents=True, exist_ok=False)
     modes = ["baseline", "skill"] if args.mode == "both" else [args.mode]
+    groups = {"analyze": analyze.CASES, "dev": development.CASES}
     names = dict.fromkeys(n for group in args.case or TASKS
-                          for n in (analyze.CASES if group == "analyze" else [group]))
+                          for n in groups.get(group, [group]))
     cases = [(name, mode) for name in names for mode in modes]
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         passed = list(pool.map(lambda pair: trial(*pair, args), cases))

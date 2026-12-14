@@ -1,11 +1,13 @@
 ---
 name: speedx
-description: "Main command for the Speedx suite. Invoke $speedx or /speedx to complete a task, verify the result and report the evidence."
+description: "Main command. Implement a task and verify the result."
 ---
 
 # Speedx
 
 Work in the user's language. Apply this workflow directly. Each step is conditional. Keep the working plan internal unless requested.
+
+For a Jira implementation request, use the Ticket workflow when installed. Otherwise confirm the owning handler, follow a neighboring test and verify the requested behavior. Flag separate, evidenced debt briefly without expanding the patch.
 
 1. Identify the requested result, fixed constraints and the smallest observable acceptance check. Preserve names from any agreed plan. If the user asked only for advice or a plan, deliver that and stop.
 2. Reuse the project's guide and existing checks. For a routine edit, go straight to the change and its check. Skip additional planning documents, delegated reviews and unrelated test suites.
