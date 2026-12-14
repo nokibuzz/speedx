@@ -2,6 +2,23 @@
 
 Start with `$speedx`, the main command. Pick a specialist skill when you only need one step. Start a fresh chat for each independent test. The examples use Codex syntax. In Claude Code or Cursor, select the equivalent skill and paste the rest of the prompt. Use your own language.
 
+## Resume a partial task
+
+Use the [global install](README.md#install-once-for-all-three-clients) and a partially finished branch. Keep the same repository snapshot, ticket, model, effort and tool access throughout. A fresh chat still sees files, project rules and configured memory.
+
+1. **Fresh chat.** Start without a handover. Paste this prompt, replacing the key. Supply the same ticket text in both trials if Jira is unavailable.
+
+   ```text
+   $ticket PAY-42 Compare the requirements with this branch, including
+   committed, staged, unstaged and untracked work. Read only.
+   Give me three lines: verified done, missing or uncertain, next step.
+   Cite a file or test. Do not assume tests passed.
+   ```
+
+2. **With context.** In the original chat, request `$smr Give me a short inline handover with decisions and verified checks.` Paste it into another fresh chat with the identical prompt. If the original chat is gone, add just the decisions that the repository cannot show.
+3. **Compare.** Which answer found the right service, preserved previous decisions and avoided repeating finished work? Count missed facts, follow-up questions and seconds to a confident decision.
+4. **Continue once.** In the better chat, send `$speedx Implement only the agreed missing step. Preserve my changes, run the focused test and show the result. No commit or Jira updates.`
+
 ## One ticket, one decision
 
 [Install the project defaults](SETUP.md). In a new chat, paste an authorized Jira key or link. For the offline version, provide the snapshot. Keep one ticket per chat or worktree when editing multiple branches.

@@ -2,15 +2,27 @@
 
 **14 skills for Codex, Claude Code and Cursor.** Start with a Jira key, find the service that owns the behavior and review one next action. Use `$speedx` to implement and verify a change.
 
-[One-prompt setup](SETUP.md) · [Examples](GUIDE.md) · [Skills catalog](https://www.skills.sh/nokibuzz/speedx) · [Behavioral evaluations](evals/README.md)
+## Install once for all three clients
+
+On a fresh machine with Node.js and Git, run this in a terminal.
+
+```sh
+npx -y skills add nokibuzz/speedx -g -a codex claude-code cursor -s "*" -y
+```
+
+This installs all 14 skills for your user across projects. It skips confirmation. If you already have matching skill names, use `npx skills add nokibuzz/speedx` to review the choices first. The [CLI uses telemetry](https://www.skills.sh/docs/cli). For a company device, use approved tools or the [offline option](SETUP.md#company-laptop).
+
+Open a new chat. Use `$ticket PAY-42` in Codex or select Ticket in Claude Code or Cursor. Paste the ticket text if Jira is unavailable.
+
+[Resume a partial task](GUIDE.md#resume-a-partial-task) · [Skills catalog](https://www.skills.sh/nokibuzz/speedx) · [Evaluations](evals/README.md)
 
 ## Try the workflow
 
-Run [project setup](SETUP.md) once and open a fresh chat. With an authorized tracker, send just `PAY-42`. Without one, paste the ticket text. For example, a refund fails at its upper limit.
+For bare keys like `PAY-42`, choose [project setup with automatic rules](SETUP.md) **instead of** the global install. Both methods need authorized Jira access to fetch a live ticket.
 
 | You send | The agent should do |
 |---|---|
-| `PAY-42` | Trace the route to the owning handler and suggest a next step without edits. |
+| `$ticket PAY-42` | Trace the route to the owning handler and suggest a next step without edits. |
 | `$speedx Implement PAY-42 locally` | Reuse the service’s validation helper and test the boundary. |
 | `$tech-debt Draft the follow-up using debt.md` | Check for duplicates and propose labels for approval. |
 
@@ -37,15 +49,7 @@ Use `$name` in Codex or the skill menu in your client. If a command conflicts wi
 | Turn a mistake into a regression test | [replay](skills/replay/SKILL.md) |
 | Resume work in another chat | [smr](skills/smr/SKILL.md) |
 
-## Alternative installs
-
-Choose one method. For the catalog alone, run the following in a clean project with Git and Node.js. This skips project defaults. The [CLI uses telemetry](https://www.skills.sh/docs/cli).
-
-```sh
-npx skills add nokibuzz/speedx --agent codex claude-code cursor --skill '*'
-```
-
-### Linked user install
+## Alternative user install with linked defaults
 
 For macOS or Linux, choose this alternative to enable short replies and a model check on every task.
 

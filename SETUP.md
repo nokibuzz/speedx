@@ -1,5 +1,7 @@
 # Set up Speedx in one prompt
 
+For manual commands across projects, use the [single terminal command](README.md#install-once-for-all-three-clients) and stop there. Use the steps below only for a separate project install with automatic rules.
+
 Open the project root in **one** of Codex, Claude Code or Cursor. Paste this once. Use a disposable project for a first trial.
 
 ```text
